@@ -1,8 +1,7 @@
 /vendor/
 /work/
 /micro/vendor/
-/results/local-*/
-/results/test-*
+/results/
 .phpunit.result.cache
 *.sqlite
 *.sqlite-wal
