@@ -1,0 +1,28 @@
+{
+    "name": "php-mqtt/benchmarks",
+    "description": "Performance, memory-leak/soak and cross-version benchmarks for php-mqtt/client.",
+    "type": "project",
+    "license": "MIT",
+    "keywords": [
+        "mqtt",
+        "benchmark",
+        "performance",
+        "soak"
+    ],
+    "require": {
+        "php": "^8.3",
+        "ext-json": "*"
+    },
+    "suggest": {
+        "ext-pdo_sqlite": "Required to benchmark the SqliteRepository of php-mqtt/client v4+",
+        "ext-redis": "Required to benchmark the RedisRepository of php-mqtt/client v4+"
+    },
+    "autoload": {
+        "psr-4": {
+            "PhpMqtt\\Benchmarks\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

@@ -1,0 +1,9 @@
+/vendor/
+/work/
+/micro/vendor/
+/results/local-*/
+/results/test-*
+.phpunit.result.cache
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

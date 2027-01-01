@@ -1,0 +1,187 @@
+name: Performance comparison
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_ref:
+        description: 'Base php-mqtt/client ref (tag, branch, commit SHA, or pr/<number>)'
+        required: false
+        default: 'v3.0.2'
+      head_ref:
+        description: 'Head php-mqtt/client ref (tag, branch, commit SHA, or pr/<number>)'
+        required: false
+        default: 'master'
+      runs:
+        description: 'Serial ABBA/BAAB blocks (each block yields 2 samples per target)'
+        required: false
+        default: '2'
+      soak_seconds:
+        description: 'broker_soak duration in seconds'
+        required: false
+        default: '15'
+      scenarios:
+        description: 'Scenarios to run: "all" or comma-separated list'
+        required: false
+        default: 'all'
+      php_version:
+        description: 'PHP version'
+        required: false
+        default: '8.4'
+      include_micro:
+        description: 'Also run the optional PHPBench microbenchmarks for both refs'
+        type: boolean
+        default: false
+      fail_on_regression:
+        description: 'Fail the job when a large timing regression is flagged (invariants always fail)'
+        type: boolean
+        default: false
+      store_history:
+        description: 'Commit the report under results/ on the default branch'
+        type: boolean
+        default: true
+  schedule:
+    # Weekly non-blocking smoke run to catch bitrot (not a required gate).
+    - cron: '23 4 * * 1'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: performance-comparison
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    name: Compare php-mqtt/client refs
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out benchmark repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ github.event_name == 'workflow_dispatch' && inputs.php_version || '8.4' }}
+          extensions: pdo_sqlite, sqlite3
+          ini-values: memory_limit=-1, opcache.enable_cli=1, xdebug.mode=off
+          coverage: none
+          tools: composer:v2
+
+      - name: Show environment
+        run: |
+          php -v
+          php -m | grep -iE 'pdo_sqlite|sqlite3' || true
+          composer --version
+          docker version --format '{{.Server.Version}}'
+
+      - name: Install benchmark orchestrator
+        run: composer install --no-interaction --no-progress
+
+      - name: Resolve workflow inputs
+        id: run
+        env:
+          BASE_REF: ${{ inputs.base_ref || 'v3.0.2' }}
+          HEAD_REF: ${{ inputs.head_ref || 'master' }}
+          RUNS: ${{ github.event_name == 'schedule' && '1' || inputs.runs || '2' }}
+          SOAK_SECONDS: ${{ github.event_name == 'schedule' && '5' || inputs.soak_seconds || '15' }}
+          SCENARIOS: ${{ inputs.scenarios || 'all' }}
+          FAIL_ON_REGRESSION: ${{ github.event_name == 'schedule' && '0' || (inputs.fail_on_regression && '1' || '0') }}
+          INCLUDE_MICRO: ${{ github.event_name == 'workflow_dispatch' && inputs.include_micro && '1' || '0' }}
+          STORE_HISTORY: ${{ (github.event_name == 'schedule' && '1' || (inputs.store_history && '1' || '0')) }}
+        run: |
+          run_id="$(date -u +%Y%m%d-%H%M%S)-${{ github.run_id }}"
+          {
+            echo "run_id=$run_id"
+            echo "output_dir=results/$run_id"
+            echo "work_dir=work/$run_id"
+            echo "base_ref=$BASE_REF"
+            echo "head_ref=$HEAD_REF"
+            echo "runs=$RUNS"
+            echo "soak_seconds=$SOAK_SECONDS"
+            echo "scenarios=$SCENARIOS"
+            echo "fail_on_regression=$FAIL_ON_REGRESSION"
+            echo "include_micro=$INCLUDE_MICRO"
+            echo "store_history=$STORE_HISTORY"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Install PHPBench microbenchmarks
+        if: steps.run.outputs.include_micro == '1'
+        run: composer install --no-interaction --no-progress -d micro
+
+      - name: Run benchmark comparison
+        env:
+          BASE_REF: ${{ steps.run.outputs.base_ref }}
+          HEAD_REF: ${{ steps.run.outputs.head_ref }}
+          RUNS: ${{ steps.run.outputs.runs }}
+          SOAK_SECONDS: ${{ steps.run.outputs.soak_seconds }}
+          SCENARIOS: ${{ steps.run.outputs.scenarios }}
+          FAIL_ON_REGRESSION: ${{ steps.run.outputs.fail_on_regression }}
+          OUTPUT_DIR: ${{ steps.run.outputs.output_dir }}
+          WORK_DIR: ${{ steps.run.outputs.work_dir }}
+        run: |
+          php bin/benchmark compare \
+            --base="$BASE_REF" \
+            --head="$HEAD_REF" \
+            --runs="$RUNS" \
+            --soak-seconds="$SOAK_SECONDS" \
+            --scenarios="$SCENARIOS" \
+            --fail-on-regression="$FAIL_ON_REGRESSION" \
+            --output-dir="$OUTPUT_DIR" \
+            --work-dir="$WORK_DIR"
+
+      - name: Run optional PHPBench microbenchmarks
+        if: steps.run.outputs.include_micro == '1'
+        env:
+          BASE_REF: ${{ steps.run.outputs.base_ref }}
+          HEAD_REF: ${{ steps.run.outputs.head_ref }}
+          OUTPUT_DIR: ${{ steps.run.outputs.output_dir }}
+          WORK_DIR: ${{ steps.run.outputs.work_dir }}
+        run: |
+          php bin/benchmark micro --ref="$BASE_REF" --work-dir="$WORK_DIR/micro" --output-dir="$OUTPUT_DIR/micro-base"
+          php bin/benchmark micro --ref="$HEAD_REF" --work-dir="$WORK_DIR/micro" --output-dir="$OUTPUT_DIR/micro-head"
+
+      - name: Append report to job summary
+        if: always()
+        env:
+          OUTPUT_DIR: ${{ steps.run.outputs.output_dir }}
+        run: |
+          if [ -f "$OUTPUT_DIR/report.md" ]; then
+            cat "$OUTPUT_DIR/report.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No report.md was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload benchmark artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-report-${{ steps.run.outputs.run_id }}
+          path: ${{ steps.run.outputs.output_dir }}
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Commit report history
+        if: always() && steps.run.outputs.store_history == '1'
+        env:
+          OUTPUT_DIR: ${{ steps.run.outputs.output_dir }}
+          BASE_REF: ${{ steps.run.outputs.base_ref }}
+          HEAD_REF: ${{ steps.run.outputs.head_ref }}
+          RUN_ID: ${{ steps.run.outputs.run_id }}
+        run: |
+          if [ ! -f "$OUTPUT_DIR/report.md" ]; then
+            echo "No report to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Keep raw worker JSON and reports; never commit work/ target workspaces.
+          git add -f "$OUTPUT_DIR/report.md" "$OUTPUT_DIR/report.json" "$OUTPUT_DIR/raw" || true
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "chore: benchmark report $RUN_ID ($BASE_REF vs $HEAD_REF)"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+            git push
+          fi

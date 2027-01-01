@@ -1,0 +1,20 @@
+{
+    "name": "php-mqtt/benchmarks-micro",
+    "description": "Optional PHPBench microbenchmark project for php-mqtt/client targets.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "phpbench/phpbench": "^1.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "PhpMqtt\\Benchmarks\\Micro\\": "src/",
+            "PhpMqtt\\Benchmarks\\": "../src/"
+        }
+    },
+    "config": {
+        "allow-plugins": false,
+        "sort-packages": true
+    }
+}
