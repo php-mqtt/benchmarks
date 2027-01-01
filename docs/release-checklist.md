@@ -45,8 +45,8 @@ separate from the library, so no library dependency or required CI change is inv
    or defer the candidate before publishing.
 
 5. Attach or link `report.md` from the release notes / release tracking PR and archive the
-   GitHub Actions artifact. Results are stored only as run artifacts (not committed to the
-   repository).
+   GitHub Actions artifact. Workflow results are retained as GitHub Actions artifacts; local
+   runs remain in the ignored `results/` directory.
 
 6. Optionally run the microbenchmarks for the candidate:
 

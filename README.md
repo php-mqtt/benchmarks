@@ -191,8 +191,8 @@ Use it for focused micro iterations; cross-version comparison is driven by
 
 When the manual workflow runs with `include_micro=true`, it runs the microbenchmarks for
 both refs into the same report directory (`micro-base/`, `micro-head/`), writes a combined
-`micro-report.md`, and includes all of them in the uploaded `benchmark-report-*` artifact
-and job summary.
+`micro-report.md`, includes those directories/files in the uploaded `benchmark-report-*`
+artifact, and appends `micro-report.md` to the job summary.
 
 ## Local vs GitHub Actions
 
