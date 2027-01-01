@@ -1,0 +1,114 @@
+{
+    "scenario": "broker_soak",
+    "target": "head",
+    "run_id": "20270101-203146-d47118",
+    "adapter": "V4Adapter",
+    "php": {
+        "php_version": "8.4.29",
+        "php_sapi": "cli",
+        "php_binary": "/usr/bin/php8.4",
+        "opcache_enabled_cli": "1",
+        "xdebug_mode": "",
+        "memory_limit": "-1",
+        "pdo_sqlite": "yes",
+        "redis": "yes"
+    },
+    "target_autoload": "work/20270101-203146-53195479181/targets/head/vendor/autoload.php",
+    "result": {
+        "metrics": {
+            "messages_per_sec": 47802.27086544242,
+            "published_messages": 143420,
+            "received_messages": 143420,
+            "soak_memory_slope_bytes_per_sec": 793.775320453619,
+            "soak_rss_slope_bytes_per_sec": 1084.1270973881774,
+            "soak_fd_max_delta": 0,
+            "drain_seconds": 0.012624136
+        },
+        "invariants": [
+            {
+                "name": "soak_all_messages_delivered",
+                "passed": true,
+                "detail": "Published 143420 QoS 1 messages, subscriber received 143420.",
+                "actual": 143420,
+                "threshold": 143420
+            },
+            {
+                "name": "soak_php_memory_stable",
+                "passed": true,
+                "detail": "PHP heap slope 793.8 bytes/s (threshold <= 262144).",
+                "actual": 793.775320453619,
+                "threshold": 262144
+            },
+            {
+                "name": "soak_rss_stable",
+                "passed": true,
+                "detail": "RSS slope 1084.1 bytes/s (threshold <= 1048576).",
+                "actual": 1084.1270973881774,
+                "threshold": 1048576
+            },
+            {
+                "name": "soak_fd_stable",
+                "passed": true,
+                "detail": "Open FD delta 0 during soak (threshold <= 4).",
+                "actual": 0,
+                "threshold": 4
+            },
+            {
+                "name": "soak_connected_at_window_end",
+                "passed": true,
+                "detail": "Publisher and subscriber were connected at the end of the measured window.",
+                "actual": true
+            }
+        ],
+        "details": {
+            "broker": {
+                "host": "127.0.0.1",
+                "port": 32768
+            },
+            "client_ids": {
+                "publisher": "bench-pub-20270101-203146-d47118-head-2914",
+                "subscriber": "bench-sub-20270101-203146-d47118-head-2914"
+            },
+            "publish_topic": "php-mqtt-benchmarks/20270101-203146-d47118/head/broker_soak/soak/out",
+            "subscribe_filter": "php-mqtt-benchmarks/20270101-203146-d47118/head/broker_soak/soak/#",
+            "duration_seconds": 3,
+            "warmup_seconds": 1,
+            "max_in_flight": 200,
+            "publish_elapsed_seconds": 3.000275874,
+            "samples": [
+                {
+                    "elapsed_seconds": 1.669e-6,
+                    "memory_bytes": 788344,
+                    "rss_bytes": 74432512,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 1.000003161,
+                    "memory_bytes": 795104,
+                    "rss_bytes": 74436608,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 2.000172534,
+                    "memory_bytes": 791448,
+                    "rss_bytes": 74436608,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 3.000178998,
+                    "memory_bytes": 792400,
+                    "rss_bytes": 74436608,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 3.000276104,
+                    "memory_bytes": 792776,
+                    "rss_bytes": 74436608,
+                    "fd_count": 12
+                }
+            ]
+        }
+    },
+    "error": null,
+    "client_class_file": "/home/runner/work/benchmarks/benchmarks/work/20270101-203146-53195479181/targets/head/vendor/php-mqtt/client/src/Mqtt3Client.php"
+}

@@ -1,0 +1,2070 @@
+{
+    "schema_version": 1,
+    "run_id": "20270101-203146-d47118",
+    "generated_at": "2027-01-01T20:32:12+00:00",
+    "meta": {
+        "run_id": "20270101-203146-d47118",
+        "started_at": "2027-01-01T20:31:46+00:00",
+        "finished_at": "2027-01-01T20:32:12+00:00",
+        "duration_seconds": 26.11776089668274,
+        "repository": "https://github.com/php-mqtt/client.git",
+        "base_label": "base",
+        "targets": {
+            "base": {
+                "label": "base",
+                "requested_ref": "v3.0.2",
+                "ref": "refs/tags/v3.0.2",
+                "commit": "401b3988ecb5d63686ba70226ac2082e0b9c0d78",
+                "source_dir": "work/20270101-203146-53195479181/targets/base/source",
+                "workspace_dir": "work/20270101-203146-53195479181/targets/base",
+                "vendor_autoload": "work/20270101-203146-53195479181/targets/base/vendor/autoload.php",
+                "resolved_commit": "401b3988ecb5d63686ba70226ac2082e0b9c0d78",
+                "composer_install_seconds": 1.251082763,
+                "adapter": "V3Adapter",
+                "client_class_file": "/home/runner/work/benchmarks/benchmarks/work/20270101-203146-53195479181/targets/base/vendor/php-mqtt/client/src/Mqtt3Client.php"
+            },
+            "head": {
+                "label": "head",
+                "requested_ref": "master",
+                "ref": "refs/heads/master",
+                "commit": "9f098f57b08d7675f7cf3119f1138872902d33de",
+                "source_dir": "work/20270101-203146-53195479181/targets/head/source",
+                "workspace_dir": "work/20270101-203146-53195479181/targets/head",
+                "vendor_autoload": "work/20270101-203146-53195479181/targets/head/vendor/autoload.php",
+                "resolved_commit": "9f098f57b08d7675f7cf3119f1138872902d33de",
+                "composer_install_seconds": 0.850989913,
+                "adapter": "V4Adapter",
+                "client_class_file": "/home/runner/work/benchmarks/benchmarks/work/20270101-203146-53195479181/targets/head/vendor/php-mqtt/client/src/Mqtt3Client.php"
+            }
+        },
+        "scenario_names": [
+            "loop_throughput",
+            "pending_queue_scaling",
+            "leak_memory",
+            "repository",
+            "broker_soak"
+        ],
+        "runs": 1,
+        "ordering_blocks": [
+            "loop_throughput#block0: base,head,head,base",
+            "pending_queue_scaling#block0: base,head,head,base",
+            "leak_memory#block0: base,head,head,base",
+            "repository#block0: base,head,head,base",
+            "broker_soak#block0: base,head,head,base"
+        ],
+        "ordering_description": [
+            "ABBA serial blocks"
+        ],
+        "broker": {
+            "name": "php-mqtt-bench-1d1c7fae4cfe",
+            "host": "127.0.0.1",
+            "port": 32768,
+            "image": "eclipse-mosquitto:2.0.18",
+            "digest": "eclipse-mosquitto@sha256:d12c8f80dfc65b768bb9acecc7ef182b976f71fb681640b66358e5e0cf94e9e9",
+            "mode": "docker"
+        },
+        "php": {
+            "version": "8.4.29",
+            "binary": "/usr/bin/php8.4",
+            "opcache_enable_cli": "1",
+            "xdebug_mode": false,
+            "memory_limit": "-1",
+            "pdo_sqlite": "yes",
+            "redis": "yes",
+            "ini_flags": [
+                "memory_limit=-1",
+                "opcache.enable_cli=1",
+                "opcache.jit=0",
+                "xdebug.mode=off",
+                "date.timezone=UTC",
+                "display_errors=stderr",
+                "error_reporting=E_ALL"
+            ]
+        },
+        "fail_on_regression": false,
+        "fail_on_invariant": true,
+        "output_dir": "results/20270101-203146-53195479181"
+    },
+    "scenarios": {
+        "loop_throughput": {
+            "description": "Client-loop throughput with a deterministic scripted transport (publish QoS 0/1, subscribe/receive, reconnect).",
+            "metrics": {
+                "publish_qos0_ops_per_sec": {
+                    "label": "Publish QoS 0",
+                    "unit": "ops/s",
+                    "higher_is_better": true,
+                    "regression_threshold": 0.25,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 633119.4237972908,
+                            "mad": 99211.17806495278,
+                            "relative_mad": 0.1567021549740318,
+                            "min": 533908.2457323379,
+                            "max": 732330.6018622435,
+                            "samples": 2,
+                            "values": [
+                                732330.6018622435,
+                                533908.2457323379
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 394307.41805039806,
+                            "mad": 53352.317575191904,
+                            "relative_mad": 0.1353064008762136,
+                            "min": 340955.10047520616,
+                            "max": 447659.73562558996,
+                            "samples": 2,
+                            "values": [
+                                447659.73562558996,
+                                340955.10047520616
+                            ]
+                        }
+                    }
+                },
+                "publish_qos1_ops_per_sec": {
+                    "label": "Publish QoS 1 + PUBACK processing",
+                    "unit": "ops/s",
+                    "higher_is_better": true,
+                    "regression_threshold": 0.25,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 221708.85744791428,
+                            "mad": 1889.2633887586126,
+                            "relative_mad": 0.00852137082165269,
+                            "min": 219819.59405915567,
+                            "max": 223598.1208366729,
+                            "samples": 2,
+                            "values": [
+                                219819.59405915567,
+                                223598.1208366729
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 105925.3649990912,
+                            "mad": 7427.8024936461225,
+                            "relative_mad": 0.07012298228766878,
+                            "min": 98497.56250544506,
+                            "max": 113353.16749273731,
+                            "samples": 2,
+                            "values": [
+                                113353.16749273731,
+                                98497.56250544506
+                            ]
+                        }
+                    }
+                },
+                "receive_msgs_per_sec": {
+                    "label": "Subscribe/receive QoS 0",
+                    "unit": "msg/s",
+                    "higher_is_better": true,
+                    "regression_threshold": 0.25,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 191439.6659770692,
+                            "mad": 1283.0472812127555,
+                            "relative_mad": 0.006702097366626412,
+                            "min": 190156.61869585645,
+                            "max": 192722.71325828196,
+                            "samples": 2,
+                            "values": [
+                                190156.61869585645,
+                                192722.71325828196
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 127926.90870035178,
+                            "mad": 353.12353128910036,
+                            "relative_mad": 0.0027603538213858934,
+                            "min": 127573.78516906268,
+                            "max": 128280.03223164089,
+                            "samples": 2,
+                            "values": [
+                                127573.78516906268,
+                                128280.03223164089
+                            ]
+                        }
+                    }
+                },
+                "reconnect_cycles_per_sec": {
+                    "label": "Reconnect (disconnect + connect)",
+                    "unit": "cycles/s",
+                    "higher_is_better": true,
+                    "regression_threshold": 0.25,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 205485.02844477334,
+                            "mad": 5040.844132337006,
+                            "relative_mad": 0.02453144236584514,
+                            "min": 200444.18431243635,
+                            "max": 210525.87257711036,
+                            "samples": 2,
+                            "values": [
+                                210525.87257711036,
+                                200444.18431243635
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 39291.91240309119,
+                            "mad": 434.3103601139046,
+                            "relative_mad": 0.0110534289005423,
+                            "min": 38857.60204297728,
+                            "max": 39726.22276320509,
+                            "samples": 2,
+                            "values": [
+                                38857.60204297728,
+                                39726.22276320509
+                            ]
+                        }
+                    }
+                }
+            },
+            "comparisons": {
+                "head": {
+                    "publish_qos0_ops_per_sec": {
+                        "comparable": true,
+                        "base_median": 633119.4237972908,
+                        "target_median": 394307.41805039806,
+                        "delta_fraction": -0.3771989876958102,
+                        "delta_percent": -37.719898769581015,
+                        "ratio": 0.6228010123041898,
+                        "threshold": 0.25,
+                        "status": "regression"
+                    },
+                    "publish_qos1_ops_per_sec": {
+                        "comparable": true,
+                        "base_median": 221708.85744791428,
+                        "target_median": 105925.3649990912,
+                        "delta_fraction": -0.5222321461650395,
+                        "delta_percent": -52.22321461650395,
+                        "ratio": 0.47776785383496045,
+                        "threshold": 0.25,
+                        "status": "regression"
+                    },
+                    "receive_msgs_per_sec": {
+                        "comparable": true,
+                        "base_median": 191439.6659770692,
+                        "target_median": 127926.90870035178,
+                        "delta_fraction": -0.3317638324981461,
+                        "delta_percent": -33.17638324981461,
+                        "ratio": 0.6682361675018539,
+                        "threshold": 0.25,
+                        "status": "regression"
+                    },
+                    "reconnect_cycles_per_sec": {
+                        "comparable": true,
+                        "base_median": 205485.02844477334,
+                        "target_median": 39291.91240309119,
+                        "delta_fraction": -0.8087845489256587,
+                        "delta_percent": -80.87845489256587,
+                        "ratio": 0.19121545107434132,
+                        "threshold": 0.25,
+                        "status": "regression"
+                    }
+                }
+            },
+            "invariants": [
+                {
+                    "target": "base",
+                    "name": "worker_completed",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Worker completed in 0.07s."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Worker completed in 0.07s."
+                        }
+                    ]
+                },
+                {
+                    "target": "base",
+                    "name": "receive_all_messages",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Expected 2000 inbound messages, received 2000."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Expected 2000 inbound messages, received 2000."
+                        }
+                    ]
+                },
+                {
+                    "target": "base",
+                    "name": "connected_after_reconnect",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Client reports connected after reconnect cycles."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Client reports connected after reconnect cycles."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "worker_completed",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Worker completed in 0.09s."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Worker completed in 0.10s."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "receive_all_messages",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Expected 2000 inbound messages, received 2000."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Expected 2000 inbound messages, received 2000."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "connected_after_reconnect",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Client reports connected after reconnect cycles."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Client reports connected after reconnect cycles."
+                        }
+                    ]
+                }
+            ]
+        },
+        "pending_queue_scaling": {
+            "description": "Pending outgoing queue scaling (default 1k / 4k / 16k QoS 1 publishes with withheld PUBACKs) to catch quadratic behaviour.",
+            "metrics": {
+                "enqueue_ms_1000": {
+                    "label": "Enqueue 1000 pending QoS 1",
+                    "unit": "ms",
+                    "higher_is_better": false,
+                    "regression_threshold": 0.3,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 2.986129,
+                            "mad": 0.384074,
+                            "relative_mad": 0.12861935971285904,
+                            "min": 2.602055,
+                            "max": 3.370203,
+                            "samples": 2,
+                            "values": [
+                                3.370203,
+                                2.602055
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 8.254677999999998,
+                            "mad": 1.3197529999999995,
+                            "relative_mad": 0.15987940413908328,
+                            "min": 6.934925,
+                            "max": 9.574430999999999,
+                            "samples": 2,
+                            "values": [
+                                9.574430999999999,
+                                6.934925
+                            ]
+                        }
+                    }
+                },
+                "drain_ms_1000": {
+                    "label": "Drain 1000 PUBACKs",
+                    "unit": "ms",
+                    "higher_is_better": false,
+                    "regression_threshold": 0.3,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 1.581251,
+                            "mad": 0.39496,
+                            "relative_mad": 0.2497769171371275,
+                            "min": 1.186291,
+                            "max": 1.976211,
+                            "samples": 2,
+                            "values": [
+                                1.976211,
+                                1.186291
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 1.8051305000000002,
+                            "mad": 0.3198135000000001,
+                            "relative_mad": 0.17716918527497044,
+                            "min": 1.485317,
+                            "max": 2.124944,
+                            "samples": 2,
+                            "values": [
+                                2.124944,
+                                1.485317
+                            ]
+                        }
+                    }
+                },
+                "enqueue_ms_4000": {
+                    "label": "Enqueue 4000 pending QoS 1",
+                    "unit": "ms",
+                    "higher_is_better": false,
+                    "regression_threshold": 0.3,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 11.683863500000001,
+                            "mad": 0.6100955000000008,
+                            "relative_mad": 0.052216931497017297,
+                            "min": 11.073768,
+                            "max": 12.293959000000001,
+                            "samples": 2,
+                            "values": [
+                                12.293959000000001,
+                                11.073768
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 28.325288999999998,
+                            "mad": 1.1405869999999982,
+                            "relative_mad": 0.04026744440277373,
+                            "min": 27.184702,
+                            "max": 29.465875999999998,
+                            "samples": 2,
+                            "values": [
+                                29.465875999999998,
+                                27.184702
+                            ]
+                        }
+                    }
+                },
+                "drain_ms_4000": {
+                    "label": "Drain 4000 PUBACKs",
+                    "unit": "ms",
+                    "higher_is_better": false,
+                    "regression_threshold": 0.3,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 5.5685505,
+                            "mad": 0.2807525000000002,
+                            "relative_mad": 0.050417518885749565,
+                            "min": 5.2877979999999996,
+                            "max": 5.849303,
+                            "samples": 2,
+                            "values": [
+                                5.2877979999999996,
+                                5.849303
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 6.355559,
+                            "mad": 0.00620400000000032,
+                            "relative_mad": 0.0009761533171197561,
+                            "min": 6.349355,
+                            "max": 6.361763000000001,
+                            "samples": 2,
+                            "values": [
+                                6.349355,
+                                6.361763000000001
+                            ]
+                        }
+                    }
+                },
+                "enqueue_ms_16000": {
+                    "label": "Enqueue 16000 pending QoS 1",
+                    "unit": "ms",
+                    "higher_is_better": false,
+                    "regression_threshold": 0.3,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 44.275898,
+                            "mad": 0.934977,
+                            "relative_mad": 0.021117064638643806,
+                            "min": 43.340920999999994,
+                            "max": 45.210874999999994,
+                            "samples": 2,
+                            "values": [
+                                43.340920999999994,
+                                45.210874999999994
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 111.71133,
+                            "mad": 1.4764710000000036,
+                            "relative_mad": 0.013216842015935211,
+                            "min": 110.234859,
+                            "max": 113.18780100000001,
+                            "samples": 2,
+                            "values": [
+                                113.18780100000001,
+                                110.234859
+                            ]
+                        }
+                    }
+                },
+                "drain_ms_16000": {
+                    "label": "Drain 16000 PUBACKs",
+                    "unit": "ms",
+                    "higher_is_better": false,
+                    "regression_threshold": 0.3,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 29.3296775,
+                            "mad": 0.7826404999999994,
+                            "relative_mad": 0.02668425181286086,
+                            "min": 28.547037,
+                            "max": 30.112318,
+                            "samples": 2,
+                            "values": [
+                                28.547037,
+                                30.112318
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 33.104994000000005,
+                            "mad": 0.11110100000000145,
+                            "relative_mad": 0.0033560193365388146,
+                            "min": 32.993893,
+                            "max": 33.216095,
+                            "samples": 2,
+                            "values": [
+                                33.216095,
+                                32.993893
+                            ]
+                        }
+                    }
+                },
+                "enqueue_scaling_exponent": {
+                    "label": "Enqueue log-log scaling exponent (1 = linear, 2 = quadratic)",
+                    "unit": "exponent",
+                    "higher_is_better": false,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 0.9754711113341407,
+                            "mad": 0.0542655080533333,
+                            "relative_mad": 0.05563005139036356,
+                            "min": 0.9212056032808074,
+                            "max": 1.029736619387474,
+                            "samples": 2,
+                            "values": [
+                                0.9212056032808074,
+                                1.029736619387474
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 0.9442430422142277,
+                            "mad": 0.053396063209143474,
+                            "relative_mad": 0.05654906715958527,
+                            "min": 0.8908469790050842,
+                            "max": 0.9976391054233712,
+                            "samples": 2,
+                            "values": [
+                                0.8908469790050842,
+                                0.9976391054233712
+                            ]
+                        }
+                    }
+                },
+                "drain_scaling_exponent": {
+                    "label": "Drain log-log scaling exponent (1 = linear, 2 = quadratic)",
+                    "unit": "exponent",
+                    "higher_is_better": false,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 1.0647945034896051,
+                            "mad": 0.10166147497450562,
+                            "relative_mad": 0.09547520638145186,
+                            "min": 0.9631330285150996,
+                            "max": 1.1664559784641109,
+                            "samples": 2,
+                            "values": [
+                                0.9631330285150996,
+                                1.1664559784641109
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 1.0549677487039142,
+                            "mad": 0.0633713116031196,
+                            "relative_mad": 0.06006943025601942,
+                            "min": 0.9915964371007946,
+                            "max": 1.1183390603070338,
+                            "samples": 2,
+                            "values": [
+                                0.9915964371007946,
+                                1.1183390603070338
+                            ]
+                        }
+                    }
+                }
+            },
+            "comparisons": {
+                "head": {
+                    "enqueue_ms_1000": {
+                        "comparable": true,
+                        "base_median": 2.986129,
+                        "target_median": 8.254677999999998,
+                        "delta_fraction": 1.7643407233913868,
+                        "delta_percent": 176.43407233913868,
+                        "ratio": 2.7643407233913866,
+                        "threshold": 0.3,
+                        "status": "regression"
+                    },
+                    "drain_ms_1000": {
+                        "comparable": true,
+                        "base_median": 1.581251,
+                        "target_median": 1.8051305000000002,
+                        "delta_fraction": 0.14158378397863478,
+                        "delta_percent": 14.158378397863478,
+                        "ratio": 1.1415837839786347,
+                        "threshold": 0.3,
+                        "status": "ok"
+                    },
+                    "enqueue_ms_4000": {
+                        "comparable": true,
+                        "base_median": 11.683863500000001,
+                        "target_median": 28.325288999999998,
+                        "delta_fraction": 1.4243084489989117,
+                        "delta_percent": 142.43084489989118,
+                        "ratio": 2.4243084489989117,
+                        "threshold": 0.3,
+                        "status": "regression"
+                    },
+                    "drain_ms_4000": {
+                        "comparable": true,
+                        "base_median": 5.5685505,
+                        "target_median": 6.355559,
+                        "delta_fraction": 0.14133094420172732,
+                        "delta_percent": 14.133094420172732,
+                        "ratio": 1.1413309442017272,
+                        "threshold": 0.3,
+                        "status": "ok"
+                    },
+                    "enqueue_ms_16000": {
+                        "comparable": true,
+                        "base_median": 44.275898,
+                        "target_median": 111.71133,
+                        "delta_fraction": 1.523073162739692,
+                        "delta_percent": 152.3073162739692,
+                        "ratio": 2.523073162739692,
+                        "threshold": 0.3,
+                        "status": "regression"
+                    },
+                    "drain_ms_16000": {
+                        "comparable": true,
+                        "base_median": 29.3296775,
+                        "target_median": 33.104994000000005,
+                        "delta_fraction": 0.1287200140540245,
+                        "delta_percent": 12.87200140540245,
+                        "ratio": 1.1287200140540246,
+                        "threshold": 0.3,
+                        "status": "ok"
+                    },
+                    "enqueue_scaling_exponent": {
+                        "comparable": true,
+                        "base_median": 0.9754711113341407,
+                        "target_median": 0.9442430422142277,
+                        "delta_fraction": -0.03201332028910899,
+                        "delta_percent": -3.2013320289108993,
+                        "ratio": 0.967986679710891,
+                        "threshold": null,
+                        "status": "not-evaluated"
+                    },
+                    "drain_scaling_exponent": {
+                        "comparable": true,
+                        "base_median": 1.0647945034896051,
+                        "target_median": 1.0549677487039142,
+                        "delta_fraction": -0.009228780533226035,
+                        "delta_percent": -0.9228780533226035,
+                        "ratio": 0.9907712194667739,
+                        "threshold": null,
+                        "status": "not-evaluated"
+                    }
+                }
+            },
+            "invariants": [
+                {
+                    "target": "base",
+                    "name": "worker_completed",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Worker completed in 0.15s."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Worker completed in 0.14s."
+                        }
+                    ]
+                },
+                {
+                    "target": "base",
+                    "name": "pending_enqueue_scaling_near_linear",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Enqueue log-log exponent 0.921 (threshold <= 1.50)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Enqueue log-log exponent 1.030 (threshold <= 1.50)."
+                        }
+                    ]
+                },
+                {
+                    "target": "base",
+                    "name": "pending_drain_scaling_near_linear",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Drain log-log exponent 0.963 (threshold <= 1.50)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Drain log-log exponent 1.166 (threshold <= 1.50)."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "worker_completed",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Worker completed in 0.25s."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Worker completed in 0.24s."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "pending_enqueue_scaling_near_linear",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Enqueue log-log exponent 0.891 (threshold <= 1.50)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Enqueue log-log exponent 0.998 (threshold <= 1.50)."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "pending_drain_scaling_near_linear",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Drain log-log exponent 0.992 (threshold <= 1.50)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Drain log-log exponent 1.118 (threshold <= 1.50)."
+                        }
+                    ]
+                }
+            ]
+        },
+        "leak_memory": {
+            "description": "Repeated-batch memory / RSS / file-descriptor leak check with warmup, gc_collect_cycles() and per-batch slopes.",
+            "metrics": {
+                "memory_slope_bytes_per_batch": {
+                    "label": "PHP heap slope",
+                    "unit": "bytes/batch",
+                    "higher_is_better": false,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 435.3333333333333,
+                            "mad": 0,
+                            "relative_mad": 0,
+                            "min": 435.3333333333333,
+                            "max": 435.3333333333333,
+                            "samples": 2,
+                            "values": [
+                                435.3333333333333,
+                                435.3333333333333
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 435.3333333333333,
+                            "mad": 0,
+                            "relative_mad": 0,
+                            "min": 435.3333333333333,
+                            "max": 435.3333333333333,
+                            "samples": 2,
+                            "values": [
+                                435.3333333333333,
+                                435.3333333333333
+                            ]
+                        }
+                    }
+                },
+                "rss_slope_bytes_per_batch": {
+                    "label": "RSS slope",
+                    "unit": "bytes/batch",
+                    "higher_is_better": false,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 315123.8095238095,
+                            "mad": 20748.190476190473,
+                            "relative_mad": 0.06584139264990328,
+                            "min": 294375.61904761905,
+                            "max": 335872,
+                            "samples": 2,
+                            "values": [
+                                294375.61904761905,
+                                335872
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 1072.7619047619048,
+                            "mad": 0,
+                            "relative_mad": 0,
+                            "min": 1072.7619047619048,
+                            "max": 1072.7619047619048,
+                            "samples": 2,
+                            "values": [
+                                1072.7619047619048,
+                                1072.7619047619048
+                            ]
+                        }
+                    }
+                },
+                "fd_slope_per_batch": {
+                    "label": "Open file descriptor slope",
+                    "unit": "fds/batch",
+                    "higher_is_better": false,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 0,
+                            "mad": 0,
+                            "relative_mad": null,
+                            "min": 0,
+                            "max": 0,
+                            "samples": 2,
+                            "values": [
+                                0,
+                                0
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 0,
+                            "mad": 0,
+                            "relative_mad": null,
+                            "min": 0,
+                            "max": 0,
+                            "samples": 2,
+                            "values": [
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                "memory_bytes_after_warmup": {
+                    "label": "PHP heap after warmup",
+                    "unit": "bytes",
+                    "higher_is_better": false,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 607624,
+                            "mad": 0,
+                            "relative_mad": 0,
+                            "min": 607624,
+                            "max": 607624,
+                            "samples": 2,
+                            "values": [
+                                607624,
+                                607624
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 690008,
+                            "mad": 0,
+                            "relative_mad": 0,
+                            "min": 690008,
+                            "max": 690008,
+                            "samples": 2,
+                            "values": [
+                                690008,
+                                690008
+                            ]
+                        }
+                    }
+                },
+                "rss_bytes_after_warmup": {
+                    "label": "RSS after warmup",
+                    "unit": "bytes",
+                    "higher_is_better": false,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 72409088,
+                            "mad": 61440,
+                            "relative_mad": 0.0008485122751442471,
+                            "min": 72347648,
+                            "max": 72470528,
+                            "samples": 2,
+                            "values": [
+                                72470528,
+                                72347648
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 74651648,
+                            "mad": 202752,
+                            "relative_mad": 0.0027159748703739265,
+                            "min": 74448896,
+                            "max": 74854400,
+                            "samples": 2,
+                            "values": [
+                                74854400,
+                                74448896
+                            ]
+                        }
+                    }
+                },
+                "fd_after_warmup": {
+                    "label": "Open file descriptors after warmup",
+                    "unit": "fds",
+                    "higher_is_better": false,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 10,
+                            "mad": 0,
+                            "relative_mad": 0,
+                            "min": 10,
+                            "max": 10,
+                            "samples": 2,
+                            "values": [
+                                10,
+                                10
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 10,
+                            "mad": 0,
+                            "relative_mad": 0,
+                            "min": 10,
+                            "max": 10,
+                            "samples": 2,
+                            "values": [
+                                10,
+                                10
+                            ]
+                        }
+                    }
+                },
+                "peak_memory_bytes": {
+                    "label": "Peak PHP memory",
+                    "unit": "bytes",
+                    "higher_is_better": false,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 2097152,
+                            "mad": 0,
+                            "relative_mad": 0,
+                            "min": 2097152,
+                            "max": 2097152,
+                            "samples": 2,
+                            "values": [
+                                2097152,
+                                2097152
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 2097152,
+                            "mad": 0,
+                            "relative_mad": 0,
+                            "min": 2097152,
+                            "max": 2097152,
+                            "samples": 2,
+                            "values": [
+                                2097152,
+                                2097152
+                            ]
+                        }
+                    }
+                }
+            },
+            "comparisons": {
+                "head": {
+                    "memory_slope_bytes_per_batch": {
+                        "comparable": true,
+                        "base_median": 435.3333333333333,
+                        "target_median": 435.3333333333333,
+                        "delta_fraction": 0,
+                        "delta_percent": 0,
+                        "ratio": 1,
+                        "threshold": null,
+                        "status": "not-evaluated"
+                    },
+                    "rss_slope_bytes_per_batch": {
+                        "comparable": true,
+                        "base_median": 315123.8095238095,
+                        "target_median": 1072.7619047619048,
+                        "delta_fraction": -0.9965957446808511,
+                        "delta_percent": -99.65957446808511,
+                        "ratio": 0.003404255319148936,
+                        "threshold": null,
+                        "status": "not-evaluated"
+                    },
+                    "fd_slope_per_batch": {
+                        "comparable": false,
+                        "status": "not-comparable"
+                    },
+                    "memory_bytes_after_warmup": {
+                        "comparable": true,
+                        "base_median": 607624,
+                        "target_median": 690008,
+                        "delta_fraction": 0.13558384790594183,
+                        "delta_percent": 13.558384790594182,
+                        "ratio": 1.135583847905942,
+                        "threshold": null,
+                        "status": "not-evaluated"
+                    },
+                    "rss_bytes_after_warmup": {
+                        "comparable": true,
+                        "base_median": 72409088,
+                        "target_median": 74651648,
+                        "delta_fraction": 0.03097069804276502,
+                        "delta_percent": 3.0970698042765017,
+                        "ratio": 1.030970698042765,
+                        "threshold": null,
+                        "status": "not-evaluated"
+                    },
+                    "fd_after_warmup": {
+                        "comparable": true,
+                        "base_median": 10,
+                        "target_median": 10,
+                        "delta_fraction": 0,
+                        "delta_percent": 0,
+                        "ratio": 1,
+                        "threshold": null,
+                        "status": "not-evaluated"
+                    },
+                    "peak_memory_bytes": {
+                        "comparable": true,
+                        "base_median": 2097152,
+                        "target_median": 2097152,
+                        "delta_fraction": 0,
+                        "delta_percent": 0,
+                        "ratio": 1,
+                        "threshold": null,
+                        "status": "not-evaluated"
+                    }
+                }
+            },
+            "invariants": [
+                {
+                    "target": "base",
+                    "name": "worker_completed",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Worker completed in 0.07s."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Worker completed in 0.07s."
+                        }
+                    ]
+                },
+                {
+                    "target": "base",
+                    "name": "memory_slope_stable",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "PHP heap slope 435.3 bytes/batch (threshold <= 65536)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "PHP heap slope 435.3 bytes/batch (threshold <= 65536)."
+                        }
+                    ]
+                },
+                {
+                    "target": "base",
+                    "name": "rss_slope_stable",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "RSS slope 294375.6 bytes/batch (threshold <= 524288)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "RSS slope 335872.0 bytes/batch (threshold <= 524288)."
+                        }
+                    ]
+                },
+                {
+                    "target": "base",
+                    "name": "fd_stable",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Open file descriptors delta 0 over 8 batches (threshold <= 1)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Open file descriptors delta 0 over 8 batches (threshold <= 1)."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "worker_completed",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Worker completed in 0.10s."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Worker completed in 0.10s."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "memory_slope_stable",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "PHP heap slope 435.3 bytes/batch (threshold <= 65536)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "PHP heap slope 435.3 bytes/batch (threshold <= 65536)."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "rss_slope_stable",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "RSS slope 1072.8 bytes/batch (threshold <= 524288)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "RSS slope 1072.8 bytes/batch (threshold <= 524288)."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "fd_stable",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Open file descriptors delta 0 over 8 batches (threshold <= 1)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Open file descriptors delta 0 over 8 batches (threshold <= 1)."
+                        }
+                    ]
+                }
+            ]
+        },
+        "repository": {
+            "description": "Repository benchmarks: MemoryRepository, SqliteRepository (v4+) and optional RedisRepository via public client publish QoS 1 workload.",
+            "metrics": {
+                "memory_publish_qos1_ops_per_sec": {
+                    "label": "MemoryRepository QoS 1 publish",
+                    "unit": "ops/s",
+                    "higher_is_better": true,
+                    "regression_threshold": 0.3,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 254556.15377185546,
+                            "mad": 5391.726678114312,
+                            "relative_mad": 0.021180893088707714,
+                            "min": 249164.42709374113,
+                            "max": 259947.88044996976,
+                            "samples": 2,
+                            "values": [
+                                249164.42709374113,
+                                259947.88044996976
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 118232.76037248883,
+                            "mad": 804.6979777924571,
+                            "relative_mad": 0.006806049146254218,
+                            "min": 117428.06239469638,
+                            "max": 119037.45835028129,
+                            "samples": 2,
+                            "values": [
+                                119037.45835028129,
+                                117428.06239469638
+                            ]
+                        }
+                    }
+                },
+                "sqlite_publish_qos1_ops_per_sec": {
+                    "label": "SqliteRepository QoS 1 publish",
+                    "unit": "ops/s",
+                    "higher_is_better": true,
+                    "regression_threshold": 0.3,
+                    "targets": {
+                        "base": {
+                            "available": false,
+                            "samples": 0
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 9574.133540992367,
+                            "mad": 65.38388432954525,
+                            "relative_mad": 0.006829222096140531,
+                            "min": 9508.749656662822,
+                            "max": 9639.517425321912,
+                            "samples": 2,
+                            "values": [
+                                9639.517425321912,
+                                9508.749656662822
+                            ]
+                        }
+                    }
+                },
+                "redis_publish_qos1_ops_per_sec": {
+                    "label": "RedisRepository QoS 1 publish",
+                    "unit": "ops/s",
+                    "higher_is_better": true,
+                    "regression_threshold": 0.3,
+                    "targets": {
+                        "base": {
+                            "available": false,
+                            "samples": 0
+                        },
+                        "head": {
+                            "available": false,
+                            "samples": 0
+                        }
+                    }
+                }
+            },
+            "comparisons": {
+                "head": {
+                    "memory_publish_qos1_ops_per_sec": {
+                        "comparable": true,
+                        "base_median": 254556.15377185546,
+                        "target_median": 118232.76037248883,
+                        "delta_fraction": -0.5355336784415188,
+                        "delta_percent": -53.55336784415188,
+                        "ratio": 0.46446632155848133,
+                        "threshold": 0.3,
+                        "status": "regression"
+                    },
+                    "sqlite_publish_qos1_ops_per_sec": {
+                        "comparable": false,
+                        "status": "not-comparable"
+                    },
+                    "redis_publish_qos1_ops_per_sec": {
+                        "comparable": false,
+                        "status": "not-comparable"
+                    }
+                }
+            },
+            "invariants": [
+                {
+                    "target": "base",
+                    "name": "worker_completed",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Worker completed in 0.05s."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Worker completed in 0.05s."
+                        }
+                    ]
+                },
+                {
+                    "target": "base",
+                    "name": "repository_workloads_completed",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "1 repository backend(s) completed the workload."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "1 repository backend(s) completed the workload."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "worker_completed",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Worker completed in 0.18s."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Worker completed in 0.17s."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "repository_workloads_completed",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "2 repository backend(s) completed the workload."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "2 repository backend(s) completed the workload."
+                        }
+                    ]
+                }
+            ]
+        },
+        "broker_soak": {
+            "description": "Continuous QoS 1 publish/subscribe throughput soak against a real pinned Mosquitto broker with memory/RSS/FD stability invariants.",
+            "metrics": {
+                "messages_per_sec": {
+                    "label": "Soak throughput",
+                    "unit": "msg/s",
+                    "higher_is_better": true,
+                    "regression_threshold": 0.25,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 79411.29847308781,
+                            "mad": 358.9460499456982,
+                            "relative_mad": 0.0045200879074826315,
+                            "min": 79052.35242314212,
+                            "max": 79770.24452303351,
+                            "samples": 2,
+                            "values": [
+                                79770.24452303351,
+                                79052.35242314212
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 47632.23690342343,
+                            "mad": 170.0339620189916,
+                            "relative_mad": 0.00356972447806185,
+                            "min": 47462.20294140444,
+                            "max": 47802.27086544242,
+                            "samples": 2,
+                            "values": [
+                                47802.27086544242,
+                                47462.20294140444
+                            ]
+                        }
+                    }
+                },
+                "published_messages": {
+                    "label": "Published messages",
+                    "unit": "messages",
+                    "higher_is_better": true,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 238243,
+                            "mad": 1076,
+                            "relative_mad": 0.00451639712394488,
+                            "min": 237167,
+                            "max": 239319,
+                            "samples": 2,
+                            "values": [
+                                239319,
+                                237167
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 142910,
+                            "mad": 510,
+                            "relative_mad": 0.0035686795885522355,
+                            "min": 142400,
+                            "max": 143420,
+                            "samples": 2,
+                            "values": [
+                                143420,
+                                142400
+                            ]
+                        }
+                    }
+                },
+                "received_messages": {
+                    "label": "Received messages",
+                    "unit": "messages",
+                    "higher_is_better": true,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 238243,
+                            "mad": 1076,
+                            "relative_mad": 0.00451639712394488,
+                            "min": 237167,
+                            "max": 239319,
+                            "samples": 2,
+                            "values": [
+                                239319,
+                                237167
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 142910,
+                            "mad": 510,
+                            "relative_mad": 0.0035686795885522355,
+                            "min": 142400,
+                            "max": 143420,
+                            "samples": 2,
+                            "values": [
+                                143420,
+                                142400
+                            ]
+                        }
+                    }
+                },
+                "soak_memory_slope_bytes_per_sec": {
+                    "label": "PHP heap slope during soak",
+                    "unit": "bytes/s",
+                    "higher_is_better": false,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 3309.622935178222,
+                            "mad": 313.41039701387604,
+                            "relative_mad": 0.09469670810007212,
+                            "min": 2996.2125381643464,
+                            "max": 3623.0333321920984,
+                            "samples": 2,
+                            "values": [
+                                2996.2125381643464,
+                                3623.0333321920984
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 793.7321197000019,
+                            "mad": 0.04320075361709996,
+                            "relative_mad": 5.442737233996284e-5,
+                            "min": 793.6889189463848,
+                            "max": 793.775320453619,
+                            "samples": 2,
+                            "values": [
+                                793.775320453619,
+                                793.6889189463848
+                            ]
+                        }
+                    }
+                },
+                "soak_rss_slope_bytes_per_sec": {
+                    "label": "RSS slope during soak",
+                    "unit": "bytes/s",
+                    "higher_is_better": false,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 2168.4717888895666,
+                            "mad": 0.019089357621624004,
+                            "relative_mad": 8.803138560266585e-6,
+                            "min": 2168.452699531945,
+                            "max": 2168.4908782471884,
+                            "samples": 2,
+                            "values": [
+                                2168.452699531945,
+                                2168.4908782471884
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 1084.1277065396998,
+                            "mad": 0.0006091515224397881,
+                            "relative_mad": 5.618817033872029e-7,
+                            "min": 1084.1270973881774,
+                            "max": 1084.1283156912223,
+                            "samples": 2,
+                            "values": [
+                                1084.1270973881774,
+                                1084.1283156912223
+                            ]
+                        }
+                    }
+                },
+                "soak_fd_max_delta": {
+                    "label": "Max open FD delta during soak",
+                    "unit": "fds",
+                    "higher_is_better": false,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 0,
+                            "mad": 0,
+                            "relative_mad": null,
+                            "min": 0,
+                            "max": 0,
+                            "samples": 2,
+                            "values": [
+                                0,
+                                0
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 0,
+                            "mad": 0,
+                            "relative_mad": null,
+                            "min": 0,
+                            "max": 0,
+                            "samples": 2,
+                            "values": [
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                "drain_seconds": {
+                    "label": "Post-window drain duration",
+                    "unit": "s",
+                    "higher_is_better": false,
+                    "regression_threshold": null,
+                    "targets": {
+                        "base": {
+                            "available": true,
+                            "median": 0.0142360505,
+                            "mad": 3.671449999999993e-5,
+                            "relative_mad": 0.0025789807362652955,
+                            "min": 0.014199336,
+                            "max": 0.014272765,
+                            "samples": 2,
+                            "values": [
+                                0.014199336,
+                                0.014272765
+                            ]
+                        },
+                        "head": {
+                            "available": true,
+                            "median": 0.013175033999999999,
+                            "mad": 0.0005508980000000002,
+                            "relative_mad": 0.04181378203653974,
+                            "min": 0.012624136,
+                            "max": 0.013725932,
+                            "samples": 2,
+                            "values": [
+                                0.012624136,
+                                0.013725932
+                            ]
+                        }
+                    }
+                }
+            },
+            "comparisons": {
+                "head": {
+                    "messages_per_sec": {
+                        "comparable": true,
+                        "base_median": 79411.29847308781,
+                        "target_median": 47632.23690342343,
+                        "delta_fraction": -0.40018312482869406,
+                        "delta_percent": -40.018312482869405,
+                        "ratio": 0.599816875171306,
+                        "threshold": 0.25,
+                        "status": "regression"
+                    },
+                    "published_messages": {
+                        "comparable": true,
+                        "base_median": 238243,
+                        "target_median": 142910,
+                        "delta_fraction": -0.4001502667444584,
+                        "delta_percent": -40.01502667444584,
+                        "ratio": 0.5998497332555416,
+                        "threshold": null,
+                        "status": "not-evaluated"
+                    },
+                    "received_messages": {
+                        "comparable": true,
+                        "base_median": 238243,
+                        "target_median": 142910,
+                        "delta_fraction": -0.4001502667444584,
+                        "delta_percent": -40.01502667444584,
+                        "ratio": 0.5998497332555416,
+                        "threshold": null,
+                        "status": "not-evaluated"
+                    },
+                    "soak_memory_slope_bytes_per_sec": {
+                        "comparable": true,
+                        "base_median": 3309.622935178222,
+                        "target_median": 793.7321197000019,
+                        "delta_fraction": -0.7601744563516992,
+                        "delta_percent": -76.01744563516992,
+                        "ratio": 0.23982554364830075,
+                        "threshold": null,
+                        "status": "not-evaluated"
+                    },
+                    "soak_rss_slope_bytes_per_sec": {
+                        "comparable": true,
+                        "base_median": 2168.4717888895666,
+                        "target_median": 1084.1277065396998,
+                        "delta_fraction": -0.5000498913131532,
+                        "delta_percent": -50.00498913131533,
+                        "ratio": 0.49995010868684675,
+                        "threshold": null,
+                        "status": "not-evaluated"
+                    },
+                    "soak_fd_max_delta": {
+                        "comparable": false,
+                        "status": "not-comparable"
+                    },
+                    "drain_seconds": {
+                        "comparable": true,
+                        "base_median": 0.0142360505,
+                        "target_median": 0.013175033999999999,
+                        "delta_fraction": -0.07453025682930818,
+                        "delta_percent": -7.453025682930818,
+                        "ratio": 0.9254697431706919,
+                        "threshold": null,
+                        "status": "not-evaluated"
+                    }
+                }
+            },
+            "invariants": [
+                {
+                    "target": "base",
+                    "name": "worker_completed",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Worker completed in 4.19s."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Worker completed in 4.19s."
+                        }
+                    ]
+                },
+                {
+                    "target": "base",
+                    "name": "soak_all_messages_delivered",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Published 239319 QoS 1 messages, subscriber received 239319."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Published 237167 QoS 1 messages, subscriber received 237167."
+                        }
+                    ]
+                },
+                {
+                    "target": "base",
+                    "name": "soak_php_memory_stable",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "PHP heap slope 2996.2 bytes/s (threshold <= 262144)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "PHP heap slope 3623.0 bytes/s (threshold <= 262144)."
+                        }
+                    ]
+                },
+                {
+                    "target": "base",
+                    "name": "soak_rss_stable",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "RSS slope 2168.5 bytes/s (threshold <= 1048576)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "RSS slope 2168.5 bytes/s (threshold <= 1048576)."
+                        }
+                    ]
+                },
+                {
+                    "target": "base",
+                    "name": "soak_fd_stable",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Open FD delta 0 during soak (threshold <= 4)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Open FD delta 0 during soak (threshold <= 4)."
+                        }
+                    ]
+                },
+                {
+                    "target": "base",
+                    "name": "soak_connected_at_window_end",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Publisher and subscriber were connected at the end of the measured window."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Publisher and subscriber were connected at the end of the measured window."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "worker_completed",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Worker completed in 4.19s."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Worker completed in 4.19s."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "soak_all_messages_delivered",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Published 143420 QoS 1 messages, subscriber received 143420."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Published 142400 QoS 1 messages, subscriber received 142400."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "soak_php_memory_stable",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "PHP heap slope 793.8 bytes/s (threshold <= 262144)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "PHP heap slope 793.7 bytes/s (threshold <= 262144)."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "soak_rss_stable",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "RSS slope 1084.1 bytes/s (threshold <= 1048576)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "RSS slope 1084.1 bytes/s (threshold <= 1048576)."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "soak_fd_stable",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Open FD delta 0 during soak (threshold <= 4)."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Open FD delta 0 during soak (threshold <= 4)."
+                        }
+                    ]
+                },
+                {
+                    "target": "head",
+                    "name": "soak_connected_at_window_end",
+                    "passed": true,
+                    "details": [
+                        {
+                            "run": 0,
+                            "passed": true,
+                            "detail": "Publisher and subscriber were connected at the end of the measured window."
+                        },
+                        {
+                            "run": 1,
+                            "passed": true,
+                            "detail": "Publisher and subscriber were connected at the end of the measured window."
+                        }
+                    ]
+                }
+            ]
+        }
+    },
+    "summary": {
+        "status": "regression",
+        "invariant_failures": [],
+        "regressions": [
+            {
+                "scenario": "loop_throughput",
+                "target": "head",
+                "metric": "publish_qos0_ops_per_sec",
+                "base_median": 633119.4237972908,
+                "target_median": 394307.41805039806,
+                "delta_percent": -37.719898769581015,
+                "threshold": 0.25
+            },
+            {
+                "scenario": "loop_throughput",
+                "target": "head",
+                "metric": "publish_qos1_ops_per_sec",
+                "base_median": 221708.85744791428,
+                "target_median": 105925.3649990912,
+                "delta_percent": -52.22321461650395,
+                "threshold": 0.25
+            },
+            {
+                "scenario": "loop_throughput",
+                "target": "head",
+                "metric": "receive_msgs_per_sec",
+                "base_median": 191439.6659770692,
+                "target_median": 127926.90870035178,
+                "delta_percent": -33.17638324981461,
+                "threshold": 0.25
+            },
+            {
+                "scenario": "loop_throughput",
+                "target": "head",
+                "metric": "reconnect_cycles_per_sec",
+                "base_median": 205485.02844477334,
+                "target_median": 39291.91240309119,
+                "delta_percent": -80.87845489256587,
+                "threshold": 0.25
+            },
+            {
+                "scenario": "pending_queue_scaling",
+                "target": "head",
+                "metric": "enqueue_ms_1000",
+                "base_median": 2.986129,
+                "target_median": 8.254677999999998,
+                "delta_percent": 176.43407233913868,
+                "threshold": 0.3
+            },
+            {
+                "scenario": "pending_queue_scaling",
+                "target": "head",
+                "metric": "enqueue_ms_4000",
+                "base_median": 11.683863500000001,
+                "target_median": 28.325288999999998,
+                "delta_percent": 142.43084489989118,
+                "threshold": 0.3
+            },
+            {
+                "scenario": "pending_queue_scaling",
+                "target": "head",
+                "metric": "enqueue_ms_16000",
+                "base_median": 44.275898,
+                "target_median": 111.71133,
+                "delta_percent": 152.3073162739692,
+                "threshold": 0.3
+            },
+            {
+                "scenario": "repository",
+                "target": "head",
+                "metric": "memory_publish_qos1_ops_per_sec",
+                "base_median": 254556.15377185546,
+                "target_median": 118232.76037248883,
+                "delta_percent": -53.55336784415188,
+                "threshold": 0.3
+            },
+            {
+                "scenario": "broker_soak",
+                "target": "head",
+                "metric": "messages_per_sec",
+                "base_median": 79411.29847308781,
+                "target_median": 47632.23690342343,
+                "delta_percent": -40.018312482869405,
+                "threshold": 0.25
+            }
+        ],
+        "errors": []
+    }
+}
