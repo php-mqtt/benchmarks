@@ -1,0 +1,186 @@
+{
+    "scenario": "broker_soak",
+    "target": "base",
+    "run_id": "20270101-205100-0c955c",
+    "adapter": "V3Adapter",
+    "php": {
+        "php_version": "8.6.1",
+        "php_sapi": "cli",
+        "php_binary": "/usr/bin/php8.6",
+        "opcache_enabled_cli": "1",
+        "xdebug_mode": "",
+        "memory_limit": "-1",
+        "pdo_sqlite": "yes",
+        "redis": "yes"
+    },
+    "target_autoload": "work/20270101-205057-53197821098/targets/base/vendor/autoload.php",
+    "result": {
+        "metrics": {
+            "messages_per_sec": 44107.384402057374,
+            "published_messages": 661620,
+            "received_messages": 661620,
+            "soak_memory_slope_bytes_per_sec": 329.21008423511074,
+            "soak_rss_slope_bytes_per_sec": 1934.5485135497709,
+            "soak_fd_max_delta": 0,
+            "drain_seconds": 0.018588733
+        },
+        "invariants": [
+            {
+                "name": "soak_all_messages_delivered",
+                "passed": true,
+                "detail": "Published 661620 QoS 1 messages, subscriber received 661620.",
+                "actual": 661620,
+                "threshold": 661620
+            },
+            {
+                "name": "soak_php_memory_stable",
+                "passed": true,
+                "detail": "PHP heap slope 329.2 bytes/s (threshold <= 262144).",
+                "actual": 329.21008423511074,
+                "threshold": 262144
+            },
+            {
+                "name": "soak_rss_stable",
+                "passed": true,
+                "detail": "RSS slope 1934.5 bytes/s (threshold <= 1048576).",
+                "actual": 1934.5485135497709,
+                "threshold": 1048576
+            },
+            {
+                "name": "soak_fd_stable",
+                "passed": true,
+                "detail": "Open FD delta 0 during soak (threshold <= 4).",
+                "actual": 0,
+                "threshold": 4
+            },
+            {
+                "name": "soak_connected_at_window_end",
+                "passed": true,
+                "detail": "Publisher and subscriber were connected at the end of the measured window.",
+                "actual": true
+            }
+        ],
+        "details": {
+            "broker": {
+                "host": "127.0.0.1",
+                "port": 32768
+            },
+            "client_ids": {
+                "publisher": "bench-pub-20270101-205100-0c955c-base-2856",
+                "subscriber": "bench-sub-20270101-205100-0c955c-base-2856"
+            },
+            "publish_topic": "php-mqtt-benchmarks/20270101-205100-0c955c/base/broker_soak/soak/out",
+            "subscribe_filter": "php-mqtt-benchmarks/20270101-205100-0c955c/base/broker_soak/soak/#",
+            "duration_seconds": 15,
+            "warmup_seconds": 1,
+            "max_in_flight": 200,
+            "publish_elapsed_seconds": 15.000209352,
+            "samples": [
+                {
+                    "elapsed_seconds": 3.255e-6,
+                    "memory_bytes": 725392,
+                    "rss_bytes": 77099008,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 1.000104942,
+                    "memory_bytes": 737472,
+                    "rss_bytes": 77103104,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 2.000002102,
+                    "memory_bytes": 745336,
+                    "rss_bytes": 77103104,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 3.000103553,
+                    "memory_bytes": 740528,
+                    "rss_bytes": 77103104,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 4.000004343,
+                    "memory_bytes": 734568,
+                    "rss_bytes": 77103104,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 5.000198136,
+                    "memory_bytes": 766624,
+                    "rss_bytes": 77103104,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 6.000149551,
+                    "memory_bytes": 735896,
+                    "rss_bytes": 77103104,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 7.000045564,
+                    "memory_bytes": 740880,
+                    "rss_bytes": 77103104,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 8.000041174,
+                    "memory_bytes": 745864,
+                    "rss_bytes": 77123584,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 9.000040869,
+                    "memory_bytes": 738912,
+                    "rss_bytes": 77123584,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 10.000136038,
+                    "memory_bytes": 738136,
+                    "rss_bytes": 77123584,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 11.000000776,
+                    "memory_bytes": 745424,
+                    "rss_bytes": 77123584,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 12.000123726,
+                    "memory_bytes": 741768,
+                    "rss_bytes": 77123584,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 13.000119933,
+                    "memory_bytes": 740992,
+                    "rss_bytes": 77123584,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 14.000090123,
+                    "memory_bytes": 737912,
+                    "rss_bytes": 77123584,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 15.000105428,
+                    "memory_bytes": 744656,
+                    "rss_bytes": 77123584,
+                    "fd_count": 12
+                },
+                {
+                    "elapsed_seconds": 15.000209512,
+                    "memory_bytes": 745032,
+                    "rss_bytes": 77123584,
+                    "fd_count": 12
+                }
+            ]
+        }
+    },
+    "error": null,
+    "client_class_file": "/home/runner/work/benchmarks/benchmarks/work/20270101-205057-53197821098/targets/base/vendor/php-mqtt/client/src/Mqtt3Client.php"
+}

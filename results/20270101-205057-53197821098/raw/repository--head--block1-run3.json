@@ -1,0 +1,57 @@
+{
+    "scenario": "repository",
+    "target": "head",
+    "run_id": "20270101-205100-0c955c",
+    "adapter": "V4Adapter",
+    "php": {
+        "php_version": "8.6.1",
+        "php_sapi": "cli",
+        "php_binary": "/usr/bin/php8.6",
+        "opcache_enabled_cli": "1",
+        "xdebug_mode": "",
+        "memory_limit": "-1",
+        "pdo_sqlite": "yes",
+        "redis": "yes"
+    },
+    "target_autoload": "work/20270101-205057-53197821098/targets/head/vendor/autoload.php",
+    "result": {
+        "metrics": {
+            "memory_publish_qos1_ops_per_sec": 90044.45945185436,
+            "sqlite_publish_qos1_ops_per_sec": 1527.632030437005
+        },
+        "invariants": [
+            {
+                "name": "repository_workloads_completed",
+                "passed": true,
+                "detail": "2 repository backend(s) completed the workload.",
+                "actual": 2,
+                "threshold": 1
+            }
+        ],
+        "details": {
+            "backends": {
+                "memory": {
+                    "status": "ok",
+                    "ops_per_sec": 90044.45945185436,
+                    "ops": 1000,
+                    "elapsed_seconds": 0.011105625,
+                    "loop_iterations": 1
+                },
+                "sqlite": {
+                    "status": "ok",
+                    "database_path": "work/20270101-205057-53197821098/worker/repository-head-37fe261b450154a1.sqlite",
+                    "ops_per_sec": 1527.632030437005,
+                    "ops": 1000,
+                    "elapsed_seconds": 0.654607903,
+                    "loop_iterations": 1
+                },
+                "redis": {
+                    "status": "skipped",
+                    "reason": "No Redis host configured (redis_host parameter or BENCH_REDIS_HOST)."
+                }
+            }
+        }
+    },
+    "error": null,
+    "client_class_file": "/home/runner/work/benchmarks/benchmarks/work/20270101-205057-53197821098/targets/head/vendor/php-mqtt/client/src/Mqtt3Client.php"
+}

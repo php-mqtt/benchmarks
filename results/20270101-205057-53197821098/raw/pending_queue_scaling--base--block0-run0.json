@@ -1,0 +1,71 @@
+{
+    "scenario": "pending_queue_scaling",
+    "target": "base",
+    "run_id": "20270101-205100-0c955c",
+    "adapter": "V3Adapter",
+    "php": {
+        "php_version": "8.6.1",
+        "php_sapi": "cli",
+        "php_binary": "/usr/bin/php8.6",
+        "opcache_enabled_cli": "1",
+        "xdebug_mode": "",
+        "memory_limit": "-1",
+        "pdo_sqlite": "yes",
+        "redis": "yes"
+    },
+    "target_autoload": "work/20270101-205057-53197821098/targets/base/vendor/autoload.php",
+    "result": {
+        "metrics": {
+            "enqueue_ms_1000": 4.152656,
+            "drain_ms_1000": 2.283874,
+            "enqueue_ms_4000": 14.74808,
+            "drain_ms_4000": 6.984334,
+            "enqueue_ms_16000": 49.367172000000004,
+            "drain_ms_16000": 35.393977,
+            "enqueue_scaling_exponent": 0.8928614328887184,
+            "drain_scaling_exponent": 0.9884872280335433
+        },
+        "invariants": [
+            {
+                "name": "pending_enqueue_scaling_near_linear",
+                "passed": true,
+                "detail": "Enqueue log-log exponent 0.893 (threshold <= 1.50).",
+                "actual": 0.8928614328887184,
+                "threshold": 1.5
+            },
+            {
+                "name": "pending_drain_scaling_near_linear",
+                "passed": true,
+                "detail": "Drain log-log exponent 0.988 (threshold <= 1.50).",
+                "actual": 0.9884872280335433,
+                "threshold": 1.5
+            }
+        ],
+        "details": {
+            "timings": {
+                "1000": {
+                    "enqueue_ms": 4.152656,
+                    "drain_ms": 2.283874,
+                    "drain_loop_iterations": 1
+                },
+                "4000": {
+                    "enqueue_ms": 14.74808,
+                    "drain_ms": 6.984334,
+                    "drain_loop_iterations": 1
+                },
+                "16000": {
+                    "enqueue_ms": 49.367172000000004,
+                    "drain_ms": 35.393977,
+                    "drain_loop_iterations": 1
+                }
+            },
+            "normalized_growth_factor": {
+                "enqueue": 0.7430059821954913,
+                "drain": 0.9685838896979431
+            },
+            "interpretation": "A linear implementation yields exponent ~1.0 and a normalized growth factor ~1.0 (2.0 would be quadratic)."
+        }
+    },
+    "error": null,
+    "client_class_file": "/home/runner/work/benchmarks/benchmarks/work/20270101-205057-53197821098/targets/base/vendor/php-mqtt/client/src/Mqtt3Client.php"
+}
