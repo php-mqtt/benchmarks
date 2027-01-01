@@ -45,7 +45,8 @@ separate from the library, so no library dependency or required CI change is inv
    or defer the candidate before publishing.
 
 5. Attach or link `report.md` from the release notes / release tracking PR and archive the
-   GitHub Actions artifact (or committed `results/<run-id>/` directory).
+   GitHub Actions artifact. Results are stored only as run artifacts (not committed to the
+   repository).
 
 6. Optionally run the microbenchmarks for the candidate:
 
@@ -55,6 +56,8 @@ separate from the library, so no library dependency or required CI change is inv
    ```
 
    Microbenchmarks are supplementary and should be compared on the same host/configuration.
+   Dispatching the workflow with `include_micro=true` includes both refs' PHPBench output
+   and `micro-report.md` in the same benchmark artifact.
 
 The weekly scheduled smoke run is not a release gate; it exists only to detect tooling or
 environment bitrot between releases.

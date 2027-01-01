@@ -189,18 +189,26 @@ configuration, `phpbench.xml` and `phpbench.txt` are written to the output direc
 Use it for focused micro iterations; cross-version comparison is driven by
 `bin/benchmark compare`.
 
+When the manual workflow runs with `include_micro=true`, it runs the microbenchmarks for
+both refs into the same report directory (`micro-base/`, `micro-head/`), writes a combined
+`micro-report.md`, and includes all of them in the uploaded `benchmark-report-*` artifact
+and job summary.
+
 ## Local vs GitHub Actions
 
 The manual workflow `.github/workflows/performance.yml` (`workflow_dispatch`) accepts
 `base_ref`, `head_ref`, `runs`, `soak_seconds`, `scenarios`, `php_version`,
-`include_micro`, `fail_on_regression` and `store_history`. It:
+`include_micro` and `fail_on_regression`. It:
 
 1. installs the orchestrator in the benchmark repo (the library checkout is never modified),
 2. runs `php bin/benchmark compare ...` with the same scripts documented above,
-3. uploads the report directory as an artifact for 90 days,
-4. appends `report.md` to the job summary,
-5. commits the report/raw history under `results/<run-id>/` on the default branch when
-   `store_history` is enabled.
+3. when `include_micro` is enabled, runs the PHPBench microbenchmarks for both refs and
+   writes `micro-report.md` alongside `micro-base/` and `micro-head/`,
+4. uploads the complete report directory as a GitHub Actions artifact for 90 days,
+5. appends `report.md` (and `micro-report.md` when present) to the job summary.
+
+Results are intentionally **not committed to the repository**; the GitHub Actions run
+artifact is the retained result/history, and `results/` is ignored locally as well.
 
 A weekly scheduled run executes a short smoke comparison (`runs=1`, `soak_seconds=5`,
 `fail_on_regression` off) to catch bitrot in the PHP, Composer, Docker and tooling layers.
@@ -226,6 +234,6 @@ candidate on a branch/tag or use its exact commit SHA; PR refs also work.
 
 ## Future enhancement
 
-GitHub Pages trend charts can be added later by reading committed `results/*/report.json`
-files; the report schema already carries per-metric medians, spread, targets/commits,
-environment metadata and invariants.
+GitHub Pages trend charts can be added later by collecting `report.json` files from
+downloaded GitHub Actions artifacts; the report schema already carries per-metric medians,
+spread, targets/commits, environment metadata and invariants.
